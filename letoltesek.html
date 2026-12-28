@@ -96,55 +96,59 @@
             <li aria-current="page">Letöltések</li>
           </ol>
         </nav>
-        <h1>Letöltések és böngészős indítás</h1>
-        <p>Válaszd a számodra legkényelmesebb platformot – minden verzió teljesen ingyenes és reklámmentes.</p>
+        <h1>Letöltések és webalkalmazás</h1>
+        <p>Minden verzió teljesen ingyenes és reklámmentes.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <!-- Kiemelt Webalkalmazás -->
-        <article class="card card-featured" style="margin-bottom:2rem; padding:2rem;">
-          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
-            <span class="badge badge-free">Leggyorsabb &bull; Ajánlott</span>
-            <span class="badge">Telepítés és regisztráció nélkül</span>
-          </div>
-          <h2 style="margin-top:0.25rem;">MateKIT Online Webalkalmazás (app.matekit.hu)</h2>
-          <p style="max-width:72ch;">
-            Működik szinte minden modern böngészőben: Windows, macOS, Linux, Chromebook, Android,
-            okostáblák, valamint iPhone és iPad készülékeken is.
-          </p>
-          <div class="hero-actions" style="margin-top:0.5rem;">
-            <a class="btn btn-primary btn-lg" href="https://app.matekit.hu" target="_blank" rel="noopener noreferrer">
-              Indítás a böngészőben – Ingyenes, regisztráció nélkül
-            </a>
-          </div>
-        </article>
+        <div class="grid-3" style="margin-bottom:2.5rem;">
+          <article class="card platform-card" data-platform="web" data-reveal>
+            <div class="platform-badges">
+              <span class="badge">Böngésző &bull; Regisztráció nélkül</span>
+              <span class="badge badge-device" data-device-badge hidden>Az eszközödre</span>
+            </div>
+            <h2>Online Webalkalmazás</h2>
+            <p>
+              Azonnal fut szinte minden modern böngészőben telepítés nélkül: Windows, macOS, Linux,
+              Chromebook, okostáblák, valamint iPhone és iPad.
+            </p>
+            <div class="card-footer-cta">
+              <a class="btn btn-secondary" data-platform-cta style="width:100%;" href="https://app.matekit.hu" target="_blank" rel="noopener noreferrer">
+                Indítás: app.matekit.hu
+              </a>
+            </div>
+          </article>
 
-        <div class="grid-2" style="margin-bottom:2rem;">
-          <article class="card card-accent">
-            <span class="badge" style="align-self:flex-start;">Telefon &amp; tablet</span>
+          <article class="card platform-card" data-platform="android" data-reveal>
+            <div class="platform-badges">
+              <span class="badge">Telefon &amp; tablet</span>
+              <span class="badge badge-device" data-device-badge hidden>Az eszközödre</span>
+            </div>
             <h2>Android (Google Play)</h2>
             <p>
               Hivatalos Android alkalmazás okostelefonokra és táblagépekre – kiváló iskolai tabletprogramokhoz
               és offline gyakorláshoz is.
             </p>
             <div class="card-footer-cta">
-              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=matekit.matekit" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-secondary" data-platform-cta style="width:100%;" href="https://play.google.com/store/apps/details?id=matekit.matekit" target="_blank" rel="noopener noreferrer">
                 Letöltés a Google Play Áruházból
               </a>
             </div>
           </article>
 
-          <article class="card card-accent">
-            <span class="badge" style="align-self:flex-start;">Asztali gép &amp; okostábla</span>
+          <article class="card platform-card" data-platform="windows" data-reveal>
+            <div class="platform-badges">
+              <span class="badge">Asztali gép &amp; okostábla</span>
+            </div>
             <h2>Windows 10 / 11</h2>
             <p>
               Telepíthető asztali verzió tantermi számítógépekre, projektoros bemutatókhoz és otthoni
               Windows-os gépekre a hivatalos GitHub Releases oldalról.
             </p>
             <div class="card-footer-cta">
-              <a class="btn btn-primary" href="https://github.com/MateKIT/MateKIT/releases" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-secondary" data-platform-cta style="width:100%;" href="https://github.com/MateKIT/MateKIT/releases" target="_blank" rel="noopener noreferrer">
                 Letöltés a GitHub Releases oldalról
               </a>
             </div>
@@ -152,7 +156,7 @@
         </div>
 
         <!-- iOS / iPadOS PWA útmutató -->
-        <article class="card" style="margin-bottom:3rem;">
+        <article class="card" style="margin-bottom:3rem;" data-reveal>
           <h2>iPhone és iPad használat (ingyenes, App Store nélkül)</h2>
           <p>
             A MateKIT Safari böngészőből pillanatok alatt kitehető a főképernyőre, így alkalmazásként,
@@ -167,7 +171,7 @@
 
         <!-- Platform-összehasonlító táblázat -->
         <h2 style="text-align:center; margin-bottom:1.5rem;">Platformok összehasonlítása</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" data-reveal>
           <table>
             <caption class="sr-only">A MateKIT elérhető platformjainak összehasonlítása</caption>
             <thead>

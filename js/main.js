@@ -207,4 +207,72 @@
       }
     });
   });
+
+  // 5. Scroll-reveal animációk (progresszív, csökkentett mozgást tiszteletben tartva)
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+  var prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (revealEls.length > 0 && !prefersReducedMotion && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("has-reveal");
+
+    var staggerParents = [".grid-2", ".grid-3", ".grid-auto", ".faq-list"];
+    revealEls.forEach(function (el) {
+      var parent = el.parentElement;
+      if (parent && staggerParents.some(function (sel) { return parent.matches(sel); })) {
+        var siblings = Array.prototype.slice.call(parent.children).filter(function (c) {
+          return c.hasAttribute("data-reveal");
+        });
+        var idx = siblings.indexOf(el);
+        if (idx > 0) {
+          el.style.setProperty("--reveal-delay", ((idx % 6) * 65) + "ms");
+        }
+      }
+    });
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    var viewportH = window.innerHeight || document.documentElement.clientHeight || 800;
+    revealEls.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < viewportH * 0.96 && rect.bottom > 0) {
+        el.classList.add("is-visible");
+      } else {
+        observer.observe(el);
+      }
+    });
+  }
+
+  // 6. Eszközfüggő platform-kiemelés (Android -> Google Play, egyéb -> Webalkalmazás)
+  var platformCards = Array.prototype.slice.call(document.querySelectorAll("[data-platform]"));
+  if (platformCards.length > 0) {
+    var ua = navigator.userAgent || "";
+    var isAndroid = /android/i.test(ua);
+    var targetPlatform = isAndroid ? "android" : "web";
+
+    platformCards.forEach(function (card) {
+      if (card.getAttribute("data-platform") === targetPlatform) {
+        card.classList.add("is-recommended-device");
+        var badge = card.querySelector("[data-device-badge]");
+        if (badge) {
+          badge.hidden = false;
+        }
+        var cta = card.querySelector("[data-platform-cta]");
+        if (cta) {
+          cta.classList.remove("btn-secondary");
+          cta.classList.add("btn-primary");
+        }
+      }
+    });
+  }
 })();
